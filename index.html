@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VK Видео: подбор «Что посмотреть сегодня» (Copy)</title>
+<style>
+:root{--page:#e9edf2;--pagetext:#2c2d2e;--ink:#000;--ink2:#2c2d2e;--gray:#818c99;--line:#e7e8ec;--blue:#2688eb;--navy:#0d2a6a;--chip:#f2f3f5;--r:12px;
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#17181a;--pagetext:#e1e3e6}}
+:root[data-theme="dark"]{--page:#17181a;--pagetext:#e1e3e6}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--pagetext);font-family:var(--font);display:flex;gap:32px;align-items:center;justify-content:center;padding:16px;flex-wrap:wrap}
+.phone{width:390px;height:800px;max-height:calc(100vh - 32px);background:#fff;color:var(--ink);border-radius:44px;border:10px solid #1b1c1e;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:30px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:13px;font-weight:600}
+header{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 8px;flex:none}
+.logo{display:flex;align-items:center;gap:6px;font-weight:700;font-size:18px}
+.logo i{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#ff3a5e,#e6007a);display:grid;place-items:center}
+.logo i:after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.icons{display:flex;gap:16px;color:#2c2d2e}
+.icons svg{width:22px;height:22px}
+.tabs{display:flex;gap:18px;overflow-x:auto;padding:0 16px;flex:none;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs span{padding:8px 0 10px;font-size:14px;color:var(--gray);white-space:nowrap;border-bottom:2px solid transparent}
+.tabs .on{color:var(--ink);font-weight:600;border-color:var(--blue)}
+main{flex:1;overflow-y:auto;padding-bottom:16px}
+.banner{margin:14px 16px 4px;background:var(--navy);color:#fff;border-radius:var(--r);padding:14px 14px 14px;position:relative;overflow:hidden}
+.banner h3{margin:0 0 4px;font-size:16px;font-weight:700}
+.banner p{margin:0 0 12px;font-size:13px;opacity:.85;max-width:230px;line-height:1.35}
+.btn{border:0;background:#fff;color:var(--ink);font:600 14px var(--font);padding:8px 16px;border-radius:8px;cursor:pointer}
+.btn.blue{background:var(--blue);color:#fff}
+.banner .art{position:absolute;right:-6px;bottom:-8px;width:104px;height:92px;border-radius:50% 50% 0 0;background:radial-gradient(circle at 40% 30%,#6fc3ff,#2a62d6 60%,transparent 62%)}
+.banner .art:after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:700;color:#fff}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:18px 16px 8px}
+.sec b{font-size:18px}.sec a{color:var(--blue);font-size:14px}
+.row{display:flex;gap:10px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.card{flex:none;width:240px}
+.th{position:relative;height:135px;border-radius:var(--r);overflow:hidden}
+.th .dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:2px 6px;border-radius:6px}
+.th .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--blue)}
+.meta{display:flex;gap:8px;padding-top:8px}
+.av{width:28px;height:28px;border-radius:50%;flex:none}
+.meta b{display:block;font-size:14px;font-weight:600;line-height:1.25}
+.meta small{color:var(--gray);font-size:12px;line-height:1.35;display:block}
+/* sheet */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+.dim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:10px 16px 22px;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);max-height:88%;overflow-y:auto}
+.sheet.on{transform:none}
+.grab{width:36px;height:4px;border-radius:2px;background:#d3d9de;margin:0 auto 12px}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:24px}
+.back{background:none;border:0;color:var(--blue);font:14px var(--font);padding:0;cursor:pointer}
+.dots{display:flex;gap:5px}.dots i{width:18px;height:4px;border-radius:2px;background:var(--line)}.dots i.on{background:var(--blue)}
+.sheet h2{font-size:20px;margin:12px 0 4px}.sheet .sub{color:var(--gray);font-size:14px;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;background:var(--chip);border:2px solid transparent;border-radius:var(--r);padding:13px 14px;font:500 15px var(--font);text-align:left;cursor:pointer;color:var(--ink)}
+.opt small{display:block;color:var(--gray);font-weight:400;font-size:12px;margin-top:2px}
+.opt:active,.opt.sel{border-color:var(--blue);background:#eaf3ff}
+.opt .em{font-size:22px;width:28px;text-align:center}
+.res{display:flex;gap:12px;margin-bottom:14px}
+.res .th{width:128px;height:76px;flex:none}
+.res b{font-size:15px;display:block;line-height:1.25}
+.why{display:inline-block;margin-top:5px;font-size:11px;color:#1d6fcb;background:#eaf3ff;border-radius:6px;padding:2px 6px}
+.res small{color:var(--gray);font-size:12px;display:block;margin-top:3px}
+.acts{display:flex;gap:8px;margin-top:6px}
+.acts .btn{flex:1;padding:11px}.btn.gray{background:var(--chip)}
+.toast{position:absolute;left:16px;right:16px;bottom:18px;background:#2c2d2e;color:#fff;font-size:14px;padding:12px 14px;border-radius:10px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.log{width:300px;font-size:13px;color:var(--pagetext)}
+.log h4{margin:0 0 6px;font-size:15px}.log p{margin:0 0 10px;color:var(--gray);line-height:1.4}
+.log ol{margin:0;padding:0;list-style:none;display:grid;gap:6px;max-height:420px;overflow:auto}
+.log li{background:rgba(127,127,127,.12);border-radius:8px;padding:6px 8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}
+@media (max-width:760px){body{padding:0;display:block}.phone{width:100%;height:100vh;max-height:none;border:0;border-radius:0}.log{display:none}.status{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="status"><span>16:37</span><span>●●● 29</span></div>
+  <header>
+    <div class="logo"><i></i>VK Видео</div>
+    <div class="icons">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 17V11a6 6 0 1112 0v6l1.5 2h-15L6 17zM10 21h4"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    </div>
+  </header>
+  <nav class="tabs"><span class="on">Для вас</span><span>Фильмы и сериалы</span><span>Тренды</span><span>Музыка</span><span>Телеканалы</span><span>Семья и дети</span><span>Спорт</span><span>Шоу</span></nav>
+  <main>
+    <div class="banner">
+      <h3>Что посмотреть сегодня?</h3>
+      <p>Ответьте на три вопроса и получите три подходящих варианта.</p>
+      <button class="btn" id="start">Подобрать</button>
+      <div class="art"></div>
+    </div>
+    <div class="sec"><b>Продолжить просмотр</b></div>
+    <div class="row" id="cont"></div>
+    <div class="sec"><b>Фильмы и сериалы для вас</b><a>Все</a></div>
+    <div class="row" id="rec"></div>
+  </main>
+  <div class="dim" id="dim"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-label="Подбор видео"></div>
+  <div class="toast" id="toast"></div>
+</div>
+<aside class="log">
+  <h4>События аналитики</h4>
+  <p>Так мы увидим, где люди отваливаются, и посчитаем метрики теста. Список обновляется по ходу кликов.</p>
+  <ol id="log"></ol>
+</aside>
+<script>
+var CAT=[
+{id:1,t:'Тихий маяк',f:'фильм',m:'расслабиться',d:96,g:['#3b6ea5','#9ec9e8'],ch:'Северное кино'},
+{id:2,t:'Соседи по этажу',f:'сериал',m:'посмеяться',d:24,g:['#f2a65a','#f7d58b'],ch:'Комедия ТВ'},
+{id:3,t:'Последний рейс',f:'фильм',m:'напряжение',d:118,g:['#262a4d','#7b4a9e'],ch:'Кинозал'},
+{id:4,t:'Как это устроено',f:'шоу',m:'узнать новое',d:28,g:['#2a9d8f','#9be0c8'],ch:'Наука рядом'},
+{id:5,t:'Вечер у Ани',f:'шоу',m:'посмеяться',d:35,g:['#e76f51','#ffc09f'],ch:'Вечернее шоу'},
+{id:6,t:'Дело №13',f:'сериал',m:'напряжение',d:48,g:['#1f2d3d','#4f6d8a'],ch:'Детектив-клуб'},
+{id:7,t:'Города без карты',f:'шоу',m:'узнать новое',d:52,g:['#588157','#cfe1b9'],ch:'Путь и дорога'},
+{id:8,t:'Выходной вдвоём',f:'фильм',m:'посмеяться',d:102,g:['#d65db1','#ffc6e6'],ch:'Кинозал'},
+{id:9,t:'Тёплый плед',f:'сериал',m:'расслабиться',d:42,g:['#8d6e63','#e6cdb9'],ch:'Уют ТВ'},
+{id:10,t:'Сквозь шум',f:'фильм',m:'узнать новое',d:88,g:['#34495e','#a0b4c6'],ch:'Док-студия'}
+];
+var CONT=[{t:'Тихий маяк',g:CAT[0].g,d:'1:36:12',p:62,ch:'Северное кино'},{t:'Соседи по этажу, 3 серия',g:CAT[1].g,d:'24:10',p:20,ch:'Комедия ТВ'}];
+var S={step:0,time:null,mood:null,fmt:null,shown:[],tries:0,t0:0};
+var $=function(i){return document.getElementById(i)};
+function mm(d){return Math.floor(d/60)+':'+('0'+d%60).slice(-2)}
+function card(x){return '<div class="card"><div class="th" style="background:linear-gradient(135deg,'+x.g[0]+','+x.g[1]+')"><span class="dur">'+x.d+'</span>'+(x.p?'<span class="bar" style="width:'+x.p+'%"></span>':'')+'</div><div class="meta"><div class="av" style="background:'+x.g[0]+'"></div><div><b>'+x.t+'</b><small>'+x.ch+'</small></div></div></div>'}
+$('cont').innerHTML=CONT.map(card).join('');
+$('rec').innerHTML=CAT.slice(2,7).map(function(c){return card({t:c.t,g:c.g,d:mm(c.d*60),ch:c.ch})}).join('');
+function log(n,p){var li=document.createElement('li');li.textContent=n+(p?' '+JSON.stringify(p):'');$('log').prepend(li)}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2200)}
+function open_(){$('dim').classList.add('on');$('sheet').classList.add('on')}
+function close_(why){$('dim').classList.remove('on');$('sheet').classList.remove('on');if(why)log('picker_closed',{at:why})}
+function dots(n){return '<div class="dots">'+[0,1,2].map(function(i){return '<i class="'+(i<=n?'on':'')+'"></i>'}).join('')+'</div>'}
+var Q=[
+{k:'time',h:'Сколько у вас времени?',s:'Подберём то, что можно досмотреть.',o:[['⏱','До 30 минут','короткие серии и выпуски','s'],['🕐','Около часа','серия или выпуск шоу','m'],['🎬','2 часа и больше','фильм на вечер','l']]},
+{k:'mood',h:'Какое настроение?',s:'Выберите, что хочется сейчас.',o:[['😄','Посмеяться','','посмеяться'],['🛋','Расслабиться','','расслабиться'],['⚡','Чтобы держало в напряжении','','напряжение'],['💡','Узнать что-то новое','','узнать новое']]},
+{k:'fmt',h:'Что смотрим?',s:'Можно не выбирать.',o:[['🎞','Фильм','','фильм'],['📺','Сериал','','сериал'],['🎙','Шоу','','шоу'],['✨','Любой формат','','any']]}
+];
+function render(){
+  var sh=$('sheet');
+  if(S.step<3){
+    var q=Q[S.step];
+    sh.innerHTML='<div class="grab"></div><div class="top">'+(S.step?'<button class="back" id="bk">Назад</button>':'<span></span>')+dots(S.step)+'<button class="back" id="x" aria-label="Закрыть">Закрыть</button></div><h2>'+q.h+'</h2><p class="sub">'+q.s+'</p><div class="opts">'+q.o.map(function(o,i){return '<button class="opt" data-i="'+i+'"><span class="em">'+o[0]+'</span><span>'+o[1]+(o[2]?'<small>'+o[2]+'</small>':'')+'</span></button>'}).join('')+'</div>';
+    $('x').onclick=function(){close_('step_'+(S.step+1))};
+    if(S.step)$('bk').onclick=function(){S.step--;render()};
+    [].forEach.call(sh.querySelectorAll('.opt'),function(b){b.onclick=function(){
+      var v=q.o[+b.dataset.i][3];S[q.k]=v;b.classList.add('sel');
+      log('picker_step',{step:S.step+1,'answer':v});
+      setTimeout(function(){S.step++;if(S.step===3){result()}else render()},180)}});
+  }
+}
+function pick(){
+  var lim={s:[0,35],m:[36,75],l:[76,999]}[S.time];
+  var pool=CAT.filter(function(c){return c.d>=lim[0]&&c.d<=lim[1]&&(S.fmt==='any'||c.f===S.fmt)});
+  var score=function(c){return (c.m===S.mood?2:0)+(S.shown.indexOf(c.id)<0?1:0)};
+  pool.sort(function(a,b){return score(b)-score(a)});
+  var out=pool.slice(0,3);
+  if(out.length<3){CAT.filter(function(c){return out.indexOf(c)<0&&c.m===S.mood&&c.d<=lim[1]+30}).forEach(function(c){if(out.length<3)out.push(c)})}
+  return out;
+}
+function result(){
+  var r=pick();S.tries++;r.forEach(function(c){S.shown.push(c.id)});
+  log('picker_result_shown',{n:r.length,try:S.tries});
+  var sh=$('sheet');
+  if(!r.length){sh.innerHTML='<div class="grab"></div><h2>Ничего не нашлось</h2><p class="sub">Попробуйте выбрать «Любой формат» или другое время.</p><button class="btn blue" id="again" style="width:100%;padding:12px">Изменить ответы</button>';$('again').onclick=function(){S.step=0;S.shown=[];render()};return}
+  sh.innerHTML='<div class="grab"></div><div class="top"><button class="back" id="bk">Изменить ответы</button><span></span><button class="back" id="x">Закрыть</button></div><h2>Вам подойдёт</h2><p class="sub">Под ваше время и настроение.</p>'+r.map(function(c,i){return '<div class="res"><div class="th" style="background:linear-gradient(135deg,'+c.g[0]+','+c.g[1]+')"><span class="dur">'+mm(c.d*60)+'</span></div><div><b>'+c.t+'</b><span class="why">'+c.m+' · '+c.f+'</span><small>'+c.ch+'</small><button class="btn blue" data-i="'+i+'" style="margin-top:8px;padding:7px 14px">Смотреть</button></div></div>'}).join('')+'<div class="acts"><button class="btn gray" id="more">Другие варианты</button></div>';
+  $('x').onclick=function(){close_('result')};
+  $('bk').onclick=function(){S.step=0;S.shown=[];render()};
+  $('more').onclick=function(){log('picker_reroll',{try:S.tries});result()};
+  [].forEach.call(sh.querySelectorAll('.btn.blue'),function(b){b.onclick=function(){var c=r[+b.dataset.i];log('picker_play_clicked',{video:c.id,pos:+b.dataset.i+1,sec:Math.round((Date.now()-S.t0)/1000)});close_();toast('Запускаем «'+c.t+'»')}});
+}
+$('start').onclick=function(){S={step:0,time:null,mood:null,fmt:null,shown:[],tries:0,t0:Date.now()};log('picker_open');render();open_()};
+$('dim').onclick=function(){close_('dim')};
+</script>
+</body>
+</html>
